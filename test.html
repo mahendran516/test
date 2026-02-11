@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Important Question</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: radial-gradient(circle at top, #1a1a1a, #000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+}
+
+/* Floating hearts */
+.heart-bg{
+  position:absolute;
+  bottom:-40px;
+  font-size:20px;
+  color:rgba(255,77,109,0.3);
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp{
+  from{ transform:translateY(0); opacity:1;}
+  to{ transform:translateY(-110vh); opacity:0;}
+}
+
+/* Card */
+.card{
+  position:relative;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(15px);
+  padding:50px;
+  border-radius:20px;
+  text-align:center;
+  width:420px;
+  border:1px solid rgba(255,255,255,0.1);
+  z-index:10;
+}
+
+/* Glowing Title */
+#title{
+  font-size:24px;
+  margin-bottom:30px;
+  min-height:60px;
+  text-shadow:0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+}
+
+/* Buttons */
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:8px;
+  margin:10px;
+  cursor:pointer;
+  font-size:16px;
+  position:relative;
+  transition:0.3s ease;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+#yes:hover{
+  transform:scale(1.1);
+}
+
+#no{
+  background:#333;
+  color:white;
+  position:absolute;
+}
+
+#final{
+  display:none;
+  font-size:26px;
+  margin-top:25px;
+  color:#ff4d6d;
+  animation: pop 0.6s ease forwards;
+}
+@keyframes pop{
+  from{ transform:scale(0); opacity:0;}
+  to{ transform:scale(1); opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div id="title"></div>
+  <button id="yes" style="display:none;">Yes 💖</button>
+  <button id="no" style="display:none;">No 😅</button>
+  <div id="final">So… will you officially be mine? ❤️💍</div>
+</div>
+
+<script>
+const title = document.getElementById("title");
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const finalMsg = document.getElementById("final");
+
+const text = "After debugging my life... I realized the only thing missing was YOU.";
+let index = 0;
+
+/* Typewriter effect */
+function typeWriter(){
+  if(index < text.length){
+    title.innerHTML += text.charAt(index);
+    index++;
+    setTimeout(typeWriter, 40);
+  } else {
+    yesBtn.style.display = "inline-block";
+    noBtn.style.display = "inline-block";
+  }
+}
+typeWriter();
+
+/* Moving NO button */
+let speed = 1;
+let attempts = 0;
+
+function moveNoButton(){
+  const card = document.querySelector(".card");
+  const rect = card.getBoundingClientRect();
+
+  const maxX = rect.width - noBtn.offsetWidth;
+  const maxY = rect.height - noBtn.offsetHeight;
+
+  const randomX = Math.random() * maxX;
+  const randomY = Math.random() * maxY;
+
+  noBtn.style.transition = `all ${0.4/speed}s ease`;
+  noBtn.style.left = randomX + "px";
+  noBtn.style.top = randomY + "px";
+
+  attempts++;
+  speed += 0.3;
+
+  if(attempts > 8){
+    noBtn.style.display = "none";
+  }
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+
+/* YES click */
+yesBtn.addEventListener("click", ()=>{
+  yesBtn.style.display="none";
+  noBtn.style.display="none";
+  finalMsg.style.display="block";
+});
+
+/* Background floating hearts */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart-bg");
+  heart.innerText="❤";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(3+Math.random()*5)+"s";
+  heart.style.fontSize=(15+Math.random()*20)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,600);
+</script>
+
+</body>
+</html>
+
